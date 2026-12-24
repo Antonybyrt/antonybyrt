@@ -12,7 +12,7 @@ I help companies, banks and Web3 teams ship blockchain products that work, and u
 
 | Project | What it is |
 | :-- | :-- |
-| **[Tezos X Wallet](https://trilitech.github.io/tezos-x-wallet/wallet/intro)** | Non-custodial wallet, as a Chrome extension and mobile app: one account for both the Michelson and EVM runtimes. Lead developer from proof of concept to MVP. |
+| **[Tezos X Wallet](https://trilitech.github.io/tezos-x-wallet/wallet/intro)**<br>[![GitHub stars](https://img.shields.io/github/stars/trilitech/tezos-x-wallet?style=flat-square&label=%E2%98%85%20stars&labelColor=141416&color=ffa52f)](https://github.com/trilitech/tezos-x-wallet) | Non-custodial wallet, as a Chrome extension and mobile app: one account for both the Michelson and EVM runtimes. Lead developer from proof of concept to MVP. |
 | **[Cross-runtime Relayer SDK](https://trilitech.github.io/tezos-x-wallet/docs/intro)** | An EIP-1193 provider that makes EVM dApps work with native Tezos X accounts. Lead developer. |
 | **[Predcast](https://predcast.tv)** | Sports streaming and predictions on Chiliz. Started as ChilizTV, 🏆 prize winner at Chiliz Hacking Paris 2025. |
 | **[Aroha](https://aroha-nextjs.vercel.app)** | A single entry point to tokenized fund products. 🏆 Prize winner at ETHGlobal Bangkok 2024. |
@@ -32,7 +32,7 @@ I help companies, banks and Web3 teams ship blockchain products that work, and u
 ## Activity
 
 <p>
-  <img src="generated/stats.svg" height="195" alt="GitHub activity: stars, commits, pull requests and issues">
+  <img src="generated/stats.svg" height="195" alt="GitHub activity: commits, pull requests and issues">
   <img src="generated/languages.svg" height="195" alt="Most used languages">
 </p>
 

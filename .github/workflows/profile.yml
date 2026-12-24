@@ -28,7 +28,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&include_all_commits=true&custom_title=GitHub activity&${{ env.THEME }}
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=stars&include_all_commits=true&custom_title=GitHub activity&${{ env.THEME }}
           path: generated/stats.svg
           # PROFILE_TOKEN is optional: add it as a secret to count private work too.
           token: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
