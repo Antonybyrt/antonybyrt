@@ -1,0 +1,62 @@
+name: Update profile images
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # every day at 04:17 UTC
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths: [".github/workflows/profile.yml"]
+
+permissions:
+  contents: write
+
+concurrency: profile-images
+
+env:
+  THEME: disable_animations=true&hide_border=true&bg_color=0b0b0c&title_color=ffa028&icon_color=ffa028&text_color=c8c8c4
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to exact commits because this job can write to the repo.
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Stats card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&include_all_commits=true&custom_title=GitHub activity&${{ env.THEME }}
+          path: generated/stats.svg
+          # PROFILE_TOKEN is optional: add it as a secret to count private work too.
+          token: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Languages card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&hide=html,css,scss&custom_title=Languages&${{ env.THEME }}
+          path: generated/languages.svg
+          token: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            generated/snake-dark.svg?color_snake=#ffa028&color_dots=#161b22,#4a3413,#80561a,#b87722,#ffa028
+            generated/snake-light.svg?color_snake=#b86e00&color_dots=#ebedf0,#ffe0b0,#ffc266,#ffa028,#d98200
+
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated
+          git diff --cached --quiet && exit 0
+          git commit -m "Update profile images"
+          git pull --rebase
+          git push
